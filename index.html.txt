@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0b0b12" />
+  <title>MAPA DA IA CRIATIVA — IA para negócios, na prática</title>
+  <meta name="description" content="MAPA DA IA CRIATIVA: Inteligência Artificial aplicada a negócios para automatizar, vender, reduzir custos e tomar decisões melhores." />
+
+  <style>
+    :root{
+      --bg:#070711;
+      --bg2:#0b0b18;
+      --text:#f2f2ff;
+      --muted:rgba(242,242,255,.70);
+      --muted2:rgba(242,242,255,.55);
+      --brand1:#7c3aed;   /* roxo */
+      --brand2:#22c55e;   /* verde CTA */
+      --brand3:#06b6d4;   /* ciano */
+      --shadow: 0 18px 70px rgba(0,0,0,.45);
+      --radius: 18px;
+      --radius2: 24px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(124,58,237,.40), transparent 60%),
+        radial-gradient(900px 500px at 90% 10%, rgba(6,182,212,.25), transparent 60%),
+        radial-gradient(800px 500px at 50% 110%, rgba(34,197,94,.14), transparent 55%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+      overflow-x:hidden;
+    }
+
+    a{color:inherit}
+    .container{max-width:1100px;margin:0 auto;padding:0 18px}
+    .topbar{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(12px);
+      background: rgba(7,7,17,.55);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .topbar-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:12px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.6px;
+      text-transform:uppercase; font-size:12px;
+    }
+    .dot{
+      width:10px;height:10px;border-radius:999px;
+      background: linear-gradient(135deg, var(--brand1), var(--brand3));
+      box-shadow: 0 0 0 4px rgba(124,58,237,.15);
+    }
+    .nav{
+      display:flex; gap:14px; align-items:center;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .nav a{ text-decoration:none; padding:8px 10px; border-radius:999px}
+    .nav a:hover{ background: rgba(255,255,255,.06); color:var(--text) }
+
+    .btn{
+      appearance:none; border:0; cursor:pointer; text-decoration:none;
+      padding:12px 16px; border-radius:999px;
+      font-weight:800; letter-spacing:.2px;
+      display:inline-flex; align-items:center; gap:10px;
+      transition: transform .08s ease, filter .2s ease, background .2s ease;
+      user-select:none;
+      white-space:nowrap;
+    }
+    .btn:active{ transform: translateY(1px) }
+    .btn-primary{
+      background: linear-gradient(135deg, rgba(34,197,94,.95), rgba(34,197,94,.75));
+      color:#06110a;
+      box-shadow: 0 12px 40px rgba(34,197,94,.18);
+    }
+    .btn-primary:hover{ filter: brightness(1.05) }
+    .btn-ghost{
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .btn-ghost:hover{ background: rgba(255,255,255,.08) }
+
+    .hero{
+      padding:56px 0 18px;
+      position:relative;
+    }
+    .grid-hero{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:22px;
+      align-items:stretch;
+    }
+    @media (max-width: 920px){
+      .grid-hero{grid-template-columns:1fr; }
+      .nav{display:none}
+    }
+    .kicker{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:8px 12px;
+      border-radius:999px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      color:var(--muted);
+      font-size:13px;
+      width:fit-content;
+    }
+    .kicker b{color:var(--text)}
+    h1{
+      margin:16px 0 10px;
+      font-size: clamp(34px, 5vw, 54px);
+      line-height:1.04;
+      letter-spacing:-.8px;
+    }
+    .subtitle{
+      color:var(--muted);
+      font-size: clamp(15px, 2.1vw, 18px);
+      line-height:1.6;
+      max-width: 55ch;
+      margin:0 0 18px;
+    }
+    .hero-actions{
+      display:flex; gap:12px; flex-wrap:wrap;
+      align-items:center;
+      margin:18px 0 16px;
+    }
+    .micro{
+      color:var(--muted2);
+      font-size:12.5px;
+      display:flex; gap:14px; flex-wrap:wrap;
+      margin-top:8px;
+    }
+    .micro span{
+      display:inline-flex; gap:8px; align-items:center;
+      padding:8px 10px;
+      border-radius:999px;
+      background: rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.07);
+    }
+
+    .card{
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .hero-visual{
+      position:relative;
+      min-height: 360px;
+      display:flex;
+      align-items:flex-end;
+      justify-content:flex-start;
+    }
+    .hero-visual::before{
+      content:"";
+      position:absolute; inset:0;
+      background:
+        radial-gradient(900px 500px at 60% 20%, rgba(124,58,237,.35), transparent 55%),
+        radial-gradient(700px 450px at 40% 80%, rgba(6,182,212,.22), transparent 55%),
+        linear-gradient(180deg, rgba(255,255,255,.03), rgba(0,0,0,.25));
+      pointer-events:none;
+    }
+    .hero-visual img{
+      width:100%; height:100%; object-fit:cover;
+      opacity:.92;
+      filter: contrast(1.02) saturate(1.03);
+      display:block;
+    }
+    .visual-overlay{
+      position:absolute; left:16px; right:16px; bottom:16px;
+      padding:14px 14px;
+      border-radius: 16px;
+      background: rgba(7,7,17,.62);
+      border:1px solid rgba(255,255,255,.10);
+      backdrop-filter: blur(10px);
+    }
+    .visual-overlay .title{
+      font-weight:900;
+      letter-spacing:.2px;
+      margin:0 0 6px;
+    }
+    .visual-overlay .desc{
+      margin:0;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.5;
+    }
+
+    section{ padding: 30px 0; }
+    .section-title{
+      display:flex; align-items:flex-end; justify-content:space-between; gap:14px;
+      margin: 0 0 14px;
+    }
+    .section-title h2{
+      margin:0;
+      font-size: clamp(22px, 3.2vw, 32px);
+      letter-spacing:-.4px;
+    }
+    .section-title p{
+      margin:0;
+      color:var(--muted);
+      max-width:60ch;
+      line-height:1.55;
+      font-size:14.5px;
+    }
+
+    .two-col{
+      display:grid; grid-template-columns: 1fr 1fr; gap:16px;
+    }
+    @media (max-width: 920px){ .two-col{grid-template-columns:1fr;} }
+
+    .quote{
+      padding:18px;
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+      line-height:1.6;
+      color:var(--text);
+    }
+    .quote small{ display:block; color:var(--muted); margin-top:10px }
+    .quote strong{
+      background: linear-gradient(135deg, rgba(124,58,237,.35), rgba(6,182,212,.25));
+      padding:2px 6px;
+      border-radius:8px;
+      border:1px solid rgba(255,255,255,.08);
+    }
+
+    .cards{
+      display:grid; gap:12px;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    @media (max-width: 920px){ .cards{grid-template-columns:1fr;} }
+
+    .mini-card{
+      padding:16px;
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .mini-card h3{ margin:0 0 8px; font-size:16px; letter-spacing:-.2px }
+    .mini-card p{ margin:0; color:var(--muted); line-height:1.55; font-size:14px }
+    .tag{
+      display:inline-flex;
+      font-size:12px;
+      color: rgba(6,182,212,.95);
+      border:1px solid rgba(6,182,212,.25);
+      background: rgba(6,182,212,.08);
+      padding:6px 10px;
+      border-radius:999px;
+      margin-bottom:10px;
+      font-weight:800;
+      letter-spacing:.2px;
+    }
+
+    .list{
+      display:grid; gap:10px;
+    }
+    .li{
+      display:flex; gap:12px; align-items:flex-start;
+      padding:14px;
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .bullet{
+      width:26px;height:26px;border-radius:10px;
+      background: linear-gradient(135deg, rgba(124,58,237,.90), rgba(6,182,212,.70));
+      display:flex; align-items:center; justify-content:center;
+      flex:0 0 auto;
+      box-shadow: 0 10px 30px rgba(124,58,237,.15);
+      margin-top:1px;
+      font-weight:900;
+      color:#050512;
+    }
+    .li b{ display:block; margin-bottom:4px }
+    .li span{ color:var(--muted); line-height:1.55; font-size:14px }
+
+    .cta{
+      padding:18px;
+      border-radius: var(--radius2);
+      background:
+        radial-gradient(800px 420px at 10% 10%, rgba(124,58,237,.35), transparent 60%),
+        radial-gradient(800px 420px at 90% 90%, rgba(34,197,94,.18), transparent 60%),
+        rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.10);
+      box-shadow: var(--shadow);
+    }
+    .cta h3{ margin:0 0 8px; font-size:20px; letter-spacing:-.2px }
+    .cta p{ margin:0 0 14px; color:var(--muted); line-height:1.55 }
+    .cta-row{ display:flex; gap:12px; flex-wrap:wrap; align-items:center; justify-content:space-between }
+    .cta-row .right{ display:flex; gap:10px; flex-wrap:wrap }
+
+    /* Manifesto visual */
+    .manifest{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap:16px;
+      align-items:stretch;
+    }
+    @media (max-width: 920px){ .manifest{grid-template-columns:1fr;} }
+    .manifest .block{
+      padding:18px;
+      border-radius: var(--radius2);
+      background: rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.10);
+      box-shadow: var(--shadow);
+    }
+    .manifest h3{
+      margin:0 0 10px;
+      font-size:20px;
+      letter-spacing:-.2px;
+    }
+    .manifest p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.65;
+      font-size:15px;
+    }
+    .manifest b{ color:var(--text) }
+    .manifest .img{
+      position:relative;
+      border-radius: var(--radius2);
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.10);
+      box-shadow: var(--shadow);
+      min-height: 280px;
+    }
+    .manifest .img::after{
+      content:"";
+      position:absolute; inset:0;
+      background:
+        radial-gradient(900px 500px at 20% 30%, rgba(124,58,237,.28), transparent 55%),
+        radial-gradient(900px 520px at 80% 70%, rgba(6,182,212,.18), transparent 58%),
+        linear-gradient(180deg, rgba(0,0,0,.20), rgba(0,0,0,.35));
+      pointer-events:none;
+    }
+    .manifest .img img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      opacity:.95;
+    }
+    .manifest .stamp{
+      position:absolute;
+      left:14px; bottom:14px;
+      padding:10px 12px;
+      border-radius: 14px;
+      background: rgba(7,7,17,.62);
+      border:1px solid rgba(255,255,255,.10);
+      backdrop-filter: blur(10px);
+      max-width: 88%;
+    }
+    .manifest .stamp .t{font-weight:900;margin:0 0 4px}
+    .manifest .stamp .d{margin:0;color:var(--muted);font-size:13px;line-height:1.45}
+
+    .faq{
+      display:grid; gap:10px;
+    }
+    details{
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+      padding: 12px 14px;
+    }
+    summary{
+      cursor:pointer;
+      list-style:none;
+      font-weight:800;
+      letter-spacing:-.1px;
+    }
+    summary::-webkit-details-marker{display:none}
+    details p{ margin:10px 0 0; color:var(--muted); line-height:1.6; font-size:14px }
+
+    footer{
+      padding: 22px 0 34px;
+      color:var(--muted2);
+      font-size:12.5px;
+      border-top:1px solid rgba(255,255,255,.08);
+      margin-top: 12px;
+    }
+    .footer-row{ display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap }
+
+    .muted{color:var(--muted)}
+    .spacer{height:6px}
+  </style>
+</head>
+
+<body>
+  <!-- Link do checkout -->
+  <!-- https://pay.kiwify.com.br/UTTS3UQ -->
+
+  <div class="topbar">
+    <div class="container">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span class="dot"></span>
+          <span>MAPA DA IA CRIATIVA</span>
+        </div>
+
+        <div class="nav">
+          <a href="#o-que-e">O que é</a>
+          <a href="#manifesto">Manifesto</a>
+          <a href="#para-quem">Para quem</a>
+          <a href="#faq">FAQ</a>
+        </div>
+
+        <a class="btn btn-primary" href="https://pay.kiwify.com.br/UTTS3UQ" target="_blank" rel="noopener">
+          Quero entrar <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="container">
+      <div class="grid-hero">
+        <div>
+          <div class="kicker">
+            <span>📍</span>
+            <span><b>IA aplicada a negócios</b> • Sem hype • Sem meme</span>
+          </div>
+
+          <h1>Inteligência Artificial não é sobre viral.<br/>É sobre <span style="color:rgba(34,197,94,.95)">vantagem competitiva</span>.</h1>
+
+          <p class="subtitle">
+            A maioria ainda vê IA como “foto engraçada” e “prompt”.
+            Enquanto isso, empresas já usam IA para <b>atender 24h</b>, <b>automatizar vendas</b>,
+            <b>reduzir custos</b> e <b>tomar decisões melhores</b>.
+            O MAPA DA IA CRIATIVA te mostra o caminho — do zero até a aplicação prática.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://pay.kiwify.com.br/UTTS3UQ" target="_blank" rel="noopener">
+              Quero operar a IA de verdade <span aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn-ghost" href="#o-que-e">Ver como funciona</a>
+          </div>
+
+          <div class="micro">
+            <span>⚡ Direto ao ponto</span>
+            <span>🧩 Foco em problemas reais</span>
+            <span>📈 Pensamento de negócio</span>
+          </div>
+        </div>
+
+        <div class="card hero-visual" aria-label="Imagem de IA invisível trabalhando">
+          <img src="https://i.postimg.cc/1XwzB36N/file-00000000b07871f58bc18966133785ca.png" alt="Operação de IA e dashboards em ambiente profissional" />
+          <div class="visual-overlay">
+            <p class="title">A IA que realmente muda o jogo é silenciosa.</p>
+            <p class="desc">Ela roda no atendimento, no funil, na operação e na decisão — enquanto os concorrentes ainda fazem meme.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="o-que-e">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h2>A superfície é barulhenta. A estrutura é poderosa.</h2>
+            <p>
+              Empresas não usam IA por moda. Usam por <b>resultado</b>.
+              Aqui você aprende a enxergar oportunidades e montar soluções com mentalidade prática.
+            </p>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="quote">
+            <span class="muted">Manifesto</span>
+            <div class="spacer"></div>
+            <div style="font-size:18px; line-height:1.7">
+              <strong>O futuro do trabalho não é humano vs IA.</strong><br/>
+              É humano com IA vs humano sem IA.
+            </div>
+            <small>MAPA DA IA CRIATIVA</small>
+          </div>
+
+          <div class="quote">
+            <span class="muted">Posicionamento</span>
+            <div class="spacer"></div>
+            <div style="font-size:15px; line-height:1.7; color:var(--muted)">
+              Quem aprende IA só para criar memes, brinca.<br/>
+              Quem aprende IA para resolver problemas, <b style="color:var(--text)">constrói</b>.<br/>
+              E é isso que você vai explorar aqui: <b style="color:var(--text)">IA aplicada</b>.
+            </div>
+            <small>Sem enrolação • Sem hype • Com método</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="manifesto">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h2>Mini manifesto</h2>
+            <p>Uma ideia simples que muda tudo: IA não é truque. É infraestrutura.</p>
+          </div>
+        </div>
+
+        <div class="manifest">
+          <div class="block">
+            <h3>IA não é entretenimento. É alavanca.</h3>
+            <p>
+              Se a sua IA serve só para chamar atenção, você está na superfície.
+              O que muda o jogo é quando a IA vira <b>processo</b>: atende 24h, vende com consistência,
+              reduz custo operacional e te dá clareza para decidir melhor. Quem trata IA como meme brinca.
+              Quem trata IA como solução <b>constrói</b> — e constrói mais rápido.
+            </p>
+
+            <div style="height:14px"></div>
+            <a class="btn btn-primary" href="https://pay.kiwify.com.br/UTTS3UQ" target="_blank" rel="noopener">
+              Quero construir com IA <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div class="img">
+            <img src="https://i.postimg.cc/1XwzB36N/file-00000000b07871f58bc18966133785ca.png" alt="Imagem representando IA invisível trabalhando em operação" />
+            <div class="stamp">
+              <p class="t">A vantagem é invisível.</p>
+              <p class="d">Quando você vê, já é tarde: o concorrente automatizou, reduziu custo e escalou.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="conteudo">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h2>O que a IA faz hoje (na prática)</h2>
+            <p>Você aprende a pensar como alguém que implementa IA no mundo real — do atendimento à decisão.</p>
+          </div>
+        </div>
+
+        <div class="cards">
+          <div class="mini-card">
+            <div class="tag">Atendimento</div>
+            <h3>Atender clientes 24h</h3>
+            <p>Estruturas de atendimento com IA para reduzir fila, aumentar conversão e manter padrão de qualidade.</p>
+          </div>
+
+          <div class="mini-card">
+            <div class="tag">Vendas</div>
+            <h3>Automatizar vendas</h3>
+            <p>Funis inteligentes, follow-up automático, qualificação e respostas rápidas sem perder humanidade.</p>
+          </div>
+
+          <div class="mini-card">
+            <div class="tag">Operação</div>
+            <h3>Reduzir custos operacionais</h3>
+            <p>Padronização, automação de rotinas e eliminação do retrabalho que drena tempo e caixa.</p>
+          </div>
+
+          <div class="mini-card">
+            <div class="tag">Dados</div>
+            <h3>Analisar o que humanos não conseguem</h3>
+            <p>Resumo, correlação e leitura de dados para encontrar padrões e oportunidades escondidas.</p>
+          </div>
+
+          <div class="mini-card">
+            <div class="tag">Treino</div>
+            <h3>Treinar equipes</h3>
+            <p>Base de conhecimento e treinamento com IA para acelerar onboarding e manter consistência.</p>
+          </div>
+
+          <div class="mini-card">
+            <div class="tag">Decisão</div>
+            <h3>Decidir melhor</h3>
+            <p>Modelos de pensamento, cenários e critérios para decisões mais rápidas e menos emocionais.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="para-quem">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h2>Para quem é o MAPA</h2>
+            <p>Se você quer sair da superfície e operar IA para resultado, você está no lugar certo.</p>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="list">
+            <div class="li">
+              <div class="bullet">✓</div>
+              <div>
+                <b>Empreendedores e autônomos</b>
+                <span>Que querem vender mais, atender melhor e automatizar o operacional sem aumentar equipe.</span>
+              </div>
+            </div>
+            <div class="li">
+              <div class="bullet">✓</div>
+              <div>
+                <b>Profissionais que querem relevância</b>
+                <span>Que desejam usar IA como vantagem profissional e não ficar preso em tendência.</span>
+              </div>
+            </div>
+            <div class="li">
+              <div class="bullet">✓</div>
+              <div>
+                <b>Quem quer aprender para aplicar</b>
+                <span>Sem ficar colecionando ferramenta. Aqui é método e clareza.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="list">
+            <div class="li">
+              <div class="bullet">✕</div>
+              <div>
+                <b>Não é para “atalhistas”</b>
+                <span>Se a ideia é copiar receita pronta sem entender o porquê, você vai se frustrar.</span>
+              </div>
+            </div>
+            <div class="li">
+              <div class="bullet">✕</div>
+              <div>
+                <b>Não é para quem só quer meme</b>
+                <span>Conteúdo aqui é para solução real: atendimento, vendas, operação e decisão.</span>
+              </div>
+            </div>
+            <div class="li">
+              <div class="bullet">✕</div>
+              <div>
+                <b>Não é sobre “robôs dominando”</b>
+                <span>É sobre você dominar IA como ferramenta de trabalho e estratégia.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="height:14px"></div>
+
+        <div class="cta">
+          <div class="cta-row">
+            <div>
+              <h3>Pronto pra sair da superfície?</h3>
+              <p>Entre agora e comece a construir repertório real de IA aplicada a negócios.</p>
+            </div>
+            <div class="right">
+              <a class="btn btn-primary" href="https://pay.kiwify.com.br/UTTS3UQ" target="_blank" rel="noopener">
+                Quero fazer parte <span aria-hidden="true">→</span>
+              </a>
+              <a class="btn btn-ghost" href="#faq">Tirar dúvidas</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-title">
+          <div>
+            <h2>FAQ</h2>
+            <p>Dúvidas comuns — texto profissional e direto.</p>
+          </div>
+        </div>
+
+        <div class="faq">
+          <!-- 3 pontos que você pediu -->
+          <details>
+            <summary>Isso é para iniciantes?</summary>
+            <p>
+              Sim. O MAPA DA IA CRIATIVA foi criado para quem está começando e também para quem já usa IA,
+              mas quer sair do uso superficial e aprender a aplicar em situações reais de negócio.
+            </p>
+          </details>
+
+          <details>
+            <summary>Eu preciso ser programador?</summary>
+            <p>
+              Não. O foco não é programação, e sim entendimento, aplicação e estratégia.
+              Você vai aprender a usar IA como ferramenta de trabalho, mesmo sem conhecimento técnico.
+            </p>
+          </details>
+
+          <details>
+            <summary>O conteúdo foca em ferramentas específicas?</summary>
+            <p>
+              O foco é método e raciocínio. Ferramentas mudam, mas quem entende como aplicar IA
+              consegue se adaptar rapidamente a qualquer plataforma.
+            </p>
+          </details>
+
+          <details>
+            <summary>Como vou acessar?</summary>
+            <p>
+              Após a confirmação do pagamento, você recebe acesso por e-mail.
+              O conteúdo fica disponível em uma área exclusiva da Kiwify, com login e senha.
+            </p>
+          </details>
+
+          <details>
+            <summary>Tem garantia?</summary>
+            <p>
+              Você conta com a garantia legal prevista por lei.
+              Se dentro do prazo você perceber que o conteúdo não é para você,
+              poderá solicitar o reembolso diretamente pela plataforma.
+            </p>
+          </details>
+        </div>
+
+        <div style="height:16px"></div>
+
+        <div class="cta">
+          <h3>Humano com IA vs humano sem IA</h3>
+          <p>Se você entendeu isso, já está à frente da maioria. Agora é hora de sair da superfície e aprender a operar a inteligência artificial como vantagem real.</p>
+          <div class="cta-row">
+            <div class="right">
+              <a class="btn btn-primary" href="https://pay.kiwify.com.br/UTTS3UQ" target="_blank" rel="noopener">
+                Quero entrar agora <span aria-hidden="true">→</span>
+              </a>
+              <a class="btn btn-ghost" href="#o-que-e">Voltar ao topo</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-row">
+        <div class="brand"><span class="dot"></span><span>MAPA DA IA CRIATIVA</span></div>
+        <div class="muted">© <span id="year"></span> • Todos os direitos reservados</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
